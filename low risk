@@ -1,0 +1,100 @@
+import streamlit as st
+import pandas as pd
+
+st.set_page_config(page_title="Low Risk Investment Assets (Age 45-65)", layout="wide")
+
+st.title("Low Risk Investment Assets for Age 45 to 65")
+
+data = {
+    "Asset": [
+        "Bank Fixed Deposits (FDs)",
+        "Post Office Savings Schemes (POMIS, NSC, TD)",
+        "Senior Citizens Savings Scheme (SCSS)",
+        "RBI Floating Rate Savings Bonds",
+        "Public Provident Fund (PPF)",
+        "Debt Mutual Funds (Short Duration, Corporate Bond, Banking & PSU)",
+        "Monthly Income Plans (Hybrid Mutual Funds)",
+        "Sovereign Government Bonds",
+        "Real Estate (residential rental)",
+        "National Pension System (NPS – Conservative Option)",
+        "Large-Cap Equity Mutual Funds",
+        "Inflation-Linked Bonds"
+    ],
+    "Risk": [
+        "Very Low",
+        "Very Low",
+        "Very Low",
+        "Very Low",
+        "Low",
+        "Low–Moderate",
+        "Low–Moderate",
+        "Low",
+        "Low to Moderate",
+        "Low",
+        "Moderate",
+        "Low"
+    ],
+    "Reward": [
+        "6–7%",
+        "6.5–7.7%",
+        "8.2% (as of 2025)",
+        "8.05% (linked to NSC)",
+        "7.1% (tax-free)",
+        "6–8%",
+        "7–9%",
+        "7.0 – 7.5%",
+        "7.0 – 9.0 % (rent + appreciation)",
+        "8.0 – 9.0 %",
+        "9.0 – 11.0 %",
+        "6.0 – 7.0 % + CPI adjustment"
+    ],
+    "Time of Investment": [
+        "1–5 years",
+        "3–5 years",
+        "5 years",
+        "7 years",
+        "15 years (lock-in)",
+        "2–5 years",
+        "3–5 years",
+        "3–10 yrs",
+        "10 + years",
+        "10 + years",
+        "10 + years",
+        "3 – 10 years"
+    ],
+    "Percentage Allocation": [
+        "20–25%",
+        "",
+        "10–15%",
+        "10–15%",
+        "10–15%",
+        "10–15%",
+        "5–10%",
+        "10%",
+        "8%",
+        "7%",
+        "5%",
+        "4%"
+    ]
+}
+
+df = pd.DataFrame(data)
+
+st.markdown(
+    """
+    This table shows low-risk investment options for individuals aged between 45 to 65 years, 
+    including their risk levels, expected rewards, recommended time horizons, and suggested portfolio allocation percentages.
+    """
+)
+
+st.dataframe(df.style.set_properties(**{'text-align': 'left'}).set_table_styles(
+    [{'selector': 'th', 'props': [('text-align', 'left')]}]
+))
+
+st.markdown(
+    """
+    ---
+    **Note:** Returns are indicative and can vary based on market conditions and government policy changes.
+    Always consult with a financial advisor before making investment decisions.
+    """
+)
